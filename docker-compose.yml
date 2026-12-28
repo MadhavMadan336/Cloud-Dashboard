@@ -1,0 +1,64 @@
+services:
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: cloudadmin
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand({ping:1}).ok ? 0 : 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  user-service:
+    build: ./user-service
+    restart: unless-stopped
+    environment:
+      PORT: 5001
+      JWT_SECRET: ${JWT_SECRET}
+      MONGO_URI: mongodb://cloudadmin:${MONGO_PASSWORD}@mongodb:27017/clouddashboard?authSource=admin
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5001/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  monitoring-service:
+    build: ./monitoring-service
+    restart: unless-stopped
+    environment:
+      PORT: 5002
+      HOST: 0.0.0.0
+
+  api-gateway:
+    build: ./api-gateway
+    restart: unless-stopped
+    environment:
+      PORT: 5000
+      JWT_SECRET: ${JWT_SECRET}
+      USER_SERVICE_URL: http://user-service:5001
+      MONITORING_SERVICE_URL: http://monitoring-service:5002
+    depends_on:
+      user-service:
+        condition: service_healthy
+      monitoring-service:
+        condition: service_started
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:80"
+    depends_on:
+      - api-gateway
+
+volumes:
+  mongo-data:
+    external: true
+    name: cloud-mongo-data
