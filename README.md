@@ -150,10 +150,6 @@ GitHub: https://github.com/MadhavMadan336
 
 ## Screenshots
 
-### Infrastructure Dashboard
-
-![Infrastructure Dashboard](screenshots/dashboard.png)
-
 ### Login Page
 
 ![Login Page](screenshots/login.png)
