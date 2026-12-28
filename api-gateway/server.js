@@ -20,7 +20,7 @@ if (!process.env.JWT_SECRET || !USER_SERVICE || !MONITORING_SERVICE) {
 }
 
 // Forward requests to microservices
-const forward = (service, path) => {
+const forward = (service, path, timeout = 8000) => {
     return async (req, res) => {
         try {
             const headers = {
@@ -34,7 +34,7 @@ const forward = (service, path) => {
             const options = {
                 method: req.method,
                 headers,
-                signal: AbortSignal.timeout(8000)
+                signal: AbortSignal.timeout(timeout)
             };
 
             if (req.method === "POST") {
@@ -84,6 +84,13 @@ app.get(
     "/api/metrics",
     authenticate,
     forward(MONITORING_SERVICE, "/api/metrics")
+);
+
+
+app.get(
+    "/api/aws/resources",
+    authenticate,
+    forward(MONITORING_SERVICE, "/api/aws/resources", 120000)
 );
 
 // Service Health Check

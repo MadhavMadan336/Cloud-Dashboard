@@ -1,3 +1,4 @@
+import AwsOverview from "./AwsOverview";
 
 import { useState, useEffect, useCallback } from "react";
 
@@ -232,6 +233,7 @@ function Dashboard({ session, onLogout }) {
 
             <main>
                 <h2>Infrastructure Overview</h2>
+<AwsOverview token={session.token} />
 
                 <p className="subtitle">
                     {health?.status === "operational"
@@ -312,7 +314,8 @@ function Dashboard({ session, onLogout }) {
                     </ResponsiveContainer>
                 </section>
 
-                <div className="details-grid">
+                
+<div className="details-grid">
                     <section className="panel">
                         <h2>Service Health</h2>
 

@@ -30,6 +30,9 @@ services:
       retries: 10
 
   monitoring-service:
+    env_file:
+      - path: ./.env.aws
+        required: false
     build: ./monitoring-service
     restart: unless-stopped
     environment:
