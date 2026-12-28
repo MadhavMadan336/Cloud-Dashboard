@@ -1,3 +1,4 @@
+import AwsCostPanel from "./AwsCostPanel";
 import AwsOverview from "./AwsOverview";
 
 import { useState, useEffect, useCallback } from "react";
@@ -234,6 +235,7 @@ function Dashboard({ session, onLogout }) {
             <main>
                 <h2>Infrastructure Overview</h2>
 <AwsOverview token={session.token} />
+<AwsCostPanel token={session.token} />
 
                 <p className="subtitle">
                     {health?.status === "operational"

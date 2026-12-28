@@ -93,6 +93,13 @@ app.get(
     forward(MONITORING_SERVICE, "/api/aws/resources", 120000)
 );
 
+
+app.get(
+    "/api/aws/costs",
+    authenticate,
+    forward(MONITORING_SERVICE, "/api/aws/costs", 120000)
+);
+
 // Service Health Check
 app.get("/api/health", async (req, res) => {
     const checkService = async (name, url) => {
