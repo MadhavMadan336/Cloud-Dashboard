@@ -41,7 +41,17 @@ const forward = (service, path, timeout = 8000) => {
                 options.body = JSON.stringify(req.body);
             }
 
-            const response = await fetch(service + path, options);
+            
+const url = new URL(path, service);
+
+for (const [key, value] of Object.entries(req.query)) {
+    if (typeof value === "string") {
+        url.searchParams.set(key, value);
+    }
+}
+
+const response = await fetch(url, options);
+
             const data = await response.json();
 
             res.status(response.status).json(data);
@@ -98,6 +108,13 @@ app.get(
     "/api/aws/costs",
     authenticate,
     forward(MONITORING_SERVICE, "/api/aws/costs", 120000)
+);
+
+
+app.get(
+    "/api/aws/cloudwatch",
+    authenticate,
+    forward(MONITORING_SERVICE, "/api/aws/cloudwatch", 120000)
 );
 
 // Service Health Check

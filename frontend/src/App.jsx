@@ -1,3 +1,4 @@
+import CloudWatchPanel from "./CloudWatchPanel";
 import AwsCostPanel from "./AwsCostPanel";
 import AwsOverview from "./AwsOverview";
 
@@ -236,6 +237,7 @@ function Dashboard({ session, onLogout }) {
                 <h2>Infrastructure Overview</h2>
 <AwsOverview token={session.token} />
 <AwsCostPanel token={session.token} />
+<CloudWatchPanel token={session.token} />
 
                 <p className="subtitle">
                     {health?.status === "operational"
