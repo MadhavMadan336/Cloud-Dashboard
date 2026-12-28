@@ -117,6 +117,12 @@ app.get(
     forward(MONITORING_SERVICE, "/api/aws/cloudwatch", 120000)
 );
 
+app.get(
+    "/api/aws/optimization",
+    authenticate,
+    forward(MONITORING_SERVICE, "/api/aws/optimization", 120000)
+);
+
 // Service Health Check
 app.get("/api/health", async (req, res) => {
     const checkService = async (name, url) => {
