@@ -1,98 +1,158 @@
 # CloudDashboard
 
-A containerized, microservices-based infrastructure monitoring dashboard
-built with React, Node.js, Express, MongoDB and Docker.
+A full-stack AWS infrastructure monitoring and cost optimization
+dashboard built with containerized microservices.
 
 ## Features
 
-- User registration and login
-- JWT-based authentication
-- bcrypt password hashing
-- Protected monitoring APIs
-- Live CPU, RAM and disk utilization
-- Resource usage visualization using Recharts
-- Microservice health monitoring
-- API Gateway and rate limiting
+- AWS resource monitoring across 9 global regions
+- EC2, RDS, Lambda, ECS and DynamoDB regional inventory
+- Global S3 bucket inventory
+- 46 successful AWS resource checks in validation
+- AWS Cost Explorer integration
+- Service-wise cloud expenditure analysis
+- CloudWatch EC2 CPU metric discovery
+- Rule-based cost optimization recommendations
+- Unattached EBS volume detection
+- Unassociated Elastic IP detection
+- Stopped EC2 instance detection
+- Live CPU, memory and disk monitoring
+- Threshold-based infrastructure alerts
+- JWT authentication and bcrypt password hashing
+- API Gateway with rate limiting
 - Docker Compose orchestration
-- Persistent MongoDB storage
+- Jenkins CI pipeline
 
-## Technology Stack
+## Tech Stack
 
-- Frontend: React, Vite, CSS, Recharts
-- Backend: Node.js, Express.js
-- Database: MongoDB, Mongoose
-- Authentication: JWT, bcryptjs
-- DevOps: Docker, Docker Compose, Nginx
-- Development Environment: Ubuntu WSL
+| Layer | Technologies |
+|---|---|
+| Frontend | React, Vite, Recharts, CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Cloud | AWS SDK v3, CloudWatch, Cost Explorer |
+| DevOps | Docker, Docker Compose, Jenkins, Nginx |
+| Authentication | JWT, bcryptjs |
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    Browser --> Nginx["React + Nginx"]
-    Nginx --> Gateway["API Gateway"]
-    Gateway --> User["User Service"]
-    Gateway --> Monitoring["Monitoring Service"]
-    User --> MongoDB[("MongoDB")]
-    Monitoring --> Metrics["System Metrics"]
+    Browser --> Frontend[React and Nginx]
+    Frontend --> Gateway[API Gateway]
+    Gateway --> User[User Service]
+    Gateway --> Monitoring[Monitoring Service]
+    User --> MongoDB[(MongoDB)]
+    Monitoring --> AWS[AWS SDK]
+    AWS --> Resources[AWS Resource Inventory]
+    AWS --> Cost[Cost Explorer]
+    AWS --> CW[CloudWatch]
+    Monitoring --> Metrics[Runtime System Metrics]
+    GitHub --> Jenkins[Jenkins CI]
+    Jenkins --> Build[Docker Image Builds]
 ```
 
 ## Getting Started
 
-For a fresh installation, generate new credentials:
+### Prerequisites
+
+- Docker
+- Docker Compose
+- Git
+- OpenSSL
+- AWS CLI and authorized AWS credentials for cloud features
+
+### Clone the repository
+
+```bash
+git clone https://github.com/MadhavMadan336/Cloud-Dashboard.git
+cd Cloud-Dashboard
+```
+
+### Create local configuration
+
+For a fresh installation only:
 
 ```bash
 umask 077
 printf 'MONGO_PASSWORD=%s\nJWT_SECRET=%s\n' \
 "$(openssl rand -hex 24)" \
 "$(openssl rand -hex 32)" > .env
+
 sudo docker volume create cloud-mongo-data
+```
+
+Never commit environment files or AWS credentials.
+
+### Run the application
+
+```bash
 sudo docker compose up --build -d
 ```
 
-For an existing installation, keep the original .env file and database volume.
+Open http://localhost:8081 and create an account.
 
-Open http://localhost:8081 in your browser.
+### AWS Integration
 
-Register a new account and log in to access the dashboard.
+Cloud monitoring requires authorized, preferably temporary,
+AWS credentials with appropriate read-only permissions.
+
+The optional .env.aws file is used for local AWS configuration.
+Do not commit this file.
+
+Cost Explorer requests are manually triggered and may incur
+AWS API charges.
 
 ## API Endpoints
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/auth/register | Register user |
-| POST | /api/auth/login | Login user |
-| GET | /api/auth/me | Protected user profile |
-| GET | /api/metrics | Protected system metrics |
-| GET | /api/health | Microservice health |
+| Endpoint | Description |
+|---|---|
+| POST /api/auth/register | User registration |
+| POST /api/auth/login | User login |
+| GET /api/auth/me | Authenticated user |
+| GET /api/health | Microservice health |
+| GET /api/metrics | Live system metrics |
+| GET /api/aws/resources | AWS resource inventory |
+| GET /api/aws/costs | AWS billing analysis |
+| GET /api/aws/cloudwatch | EC2 CPU metric discovery |
+| GET /api/aws/optimization | Optimization recommendations |
 
-## Docker Commands
+## Jenkins Continuous Integration
 
-Start the application:
+The Jenkins pipeline performs:
 
-    sudo docker compose up -d
+1. GitHub source checkout
+2. Backend JavaScript syntax validation
+3. React production build
+4. Docker Compose configuration validation
+5. Docker image builds
 
-View running containers:
+Pipeline execution has been successfully verified in Jenkins.
 
-    sudo docker compose ps
+## Validation and Limitations
 
-Stop the application:
+- AWS inventory: 46/46 checks successful across nine regions.
+- Cost Explorer: actual AWS billing response verified.
+- Cost optimization: 3/3 checks successful in the tested region.
+- CloudWatch: successful response with no recent EC2 CPU metrics.
+- Infrastructure alerts: normal threshold state verified.
+- Jenkins: successful CI build.
 
-    sudo docker compose down
+Optimization findings are recommendations, not guaranteed savings.
+Local infrastructure metrics describe the monitoring runtime
+environment. Automated production deployment is not configured.
 
-## Limitations
+## Author
 
-This is a local portfolio project. Metrics represent the environment
-visible to the monitoring service, not necessarily the physical host.
-Metric history is stored temporarily in the frontend.
-Production deployment requires additional security configuration.
+Madhav Madan
 
+GitHub: https://github.com/MadhavMadan336
 
 ## Screenshots
 
 ### Infrastructure Dashboard
 
-![Dashboard](screenshots/dashboard.png)
+![Infrastructure Dashboard](screenshots/dashboard.png)
 
 ### Login Page
 
