@@ -87,3 +87,13 @@ visible to the monitoring service, not necessarily the physical host.
 Metric history is stored temporarily in the frontend.
 Production deployment requires additional security configuration.
 
+
+## Screenshots
+
+### Infrastructure Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### Login Page
+
+![Login Page](screenshots/login.png)
