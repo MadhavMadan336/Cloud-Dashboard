@@ -1,3 +1,5 @@
+import AlertsPanel from "./AlertsPanel";
+import OptimizationPanel from "./OptimizationPanel";
 import CloudWatchPanel from "./CloudWatchPanel";
 import AwsCostPanel from "./AwsCostPanel";
 import AwsOverview from "./AwsOverview";
@@ -238,6 +240,8 @@ function Dashboard({ session, onLogout }) {
 <AwsOverview token={session.token} />
 <AwsCostPanel token={session.token} />
 <CloudWatchPanel token={session.token} />
+<OptimizationPanel token={session.token} />
+<AlertsPanel metrics={metrics} />
 
                 <p className="subtitle">
                     {health?.status === "operational"
